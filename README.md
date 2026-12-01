@@ -1,17 +1,49 @@
-# flutter_lab6_kuznetsova
+# Лабораторная работа №6. Приложение «Цитата дня»
 
-A new Flutter project.
+**Автор:** Кузнецова Ангелина, группа [ИСП-242], дата сдачи: [01.12.2026]
 
-## Getting Started
+## Описание
+Приложение показывает случайную мотивирующую цитату из заранее подготовленного списка. При нажатии на кнопку цитата и фон меняются на случайные. Тема: «Цитата дня».
 
-This project is a starting point for a Flutter application.
+## Стек и версии
+*   Flutter 3.x
+*   Dart 3.x
+*   Платформа: Web (Chrome)
+*   IDE: VS Code
 
-A few resources to get you started if this is your first Flutter project:
+## Скриншот приложения
+![Скриншот](img/step6_Kuznetsova.png)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Структура проекта
+*   `lib/main.dart` — точка входа, запуск приложения.
+*   `lib/quote_home_page.dart` — главный экран (StatefulWidget), хранит список цитат и логику случайного выбора.
+*   `lib/quote_card.dart` — StatelessWidget, отображает карточку с картинкой и текстом цитаты.
+*   `lib/my_button.dart` — StatelessWidget, кастомная кнопка с обработчиком нажатия.
+*   `assets/images/` — папка с фоновыми изображениями (bg1, bg2, bg3).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Как запустить
+1. Клонировать репозиторий: `git clone https://github.com/Angelina-gela/Flutter_Lab6`
+2. Перейти в папку проекта: `cd flutter_lab6_kuznetsova`
+3. Выполнить: `flutter pub get`
+4. Запустить: `flutter run -d chrome`
+
+## Что изучили
+1. Как строить UI через дерево виджетов.
+2. Как создавать собственные классы-виджеты (Stateless и Stateful).
+3. Как разбивать код на отдельные файлы.
+4. Как передавать данные через параметры.
+5. Как использовать `Random` для случайного выбора элементов.
+6. Как работать с локальными изображениями через `assets`.
+
+## Ответы на вопросы
+**1. Зачем выносить виджеты в отдельные файлы? Что изменится если держать всё в main.dart?**
+Вынос виджетов делает код чище и понятнее. Если держать всё в одном файле, он становится огромным и в нём сложно ориентироваться. К тому же, отдельные виджеты легче переиспользовать в других проектах.
+
+**2. Что такое BuildContext? Почему метод build() принимает его как параметр?**
+BuildContext — это объект, содержащий информацию о положении виджета в дереве. Метод build() принимает его, чтобы Flutter знал, куда именно вставлять этот виджет и как его отрисовывать относительно других элементов.
+
+**3. Чем StatelessWidget отличается от StatefulWidget? Приведите пример когда нужен каждый из них.**
+StatelessWidget не хранит состояние и не меняется после создания (например, статичная кнопка или карточка). StatefulWidget может менять своё состояние (например, главный экран, который перерисовывается при смене цитаты).
+
+**4. Почему Random() создаётся на уровне файла, а не внутри rollDice()?**
+Создание Random() на уровне файла позволяет создать генератор случайных чисел один раз и использовать его повторно. Создание внутри функции при каждом вызове менее эффективно и может привести к повторению чисел.
